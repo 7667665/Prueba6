@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repaso Ejercicio 1 · Prueba Integradora · ICCD100</title>
+<style>
+  :root{
+    --bg:#0a1228;--bg2:#0d1b3e;--panel:#0f1d40;--navy:#13294b;
+    --cyan:#38d6ee;--gold:#fbbf24;--text:#e6edf7;--muted:#93a6c8;
+    --code:#0a1530;--line:#1e335c;--red:#f87171;--green:#5bd99a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 800px at 20% -10%, #15315f 0%, var(--bg2) 45%, var(--bg) 100%);
+    color:var(--text);min-height:100%;display:flex;align-items:flex-start;justify-content:center;padding:26px}
+  .app{width:min(820px,96vw)}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);
+    letter-spacing:.08em;margin-bottom:14px;justify-content:center}
+  .brand b{color:var(--cyan);font-weight:800}
+  /* stepper nav */
+  .steps{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px}
+  .pill{min-width:34px;height:34px;padding:0 11px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:.15s;font-family:"JetBrains Mono",monospace}
+  .pill:hover{border-color:var(--cyan);color:var(--cyan)}
+  .pill.active{background:linear-gradient(135deg,var(--cyan),#2bb5cc);color:#04222b;border-color:transparent}
+  .pill.done{color:var(--green);border-color:rgba(91,217,154,.4)}
+  .pill.active.done{color:#04222b}
+  .bar{height:7px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden;margin-bottom:18px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .35s ease;border-radius:10px}
+  /* card */
+  .card{background:linear-gradient(160deg,var(--panel),var(--navy));
+    border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+    padding:30px 34px;position:relative;overflow:hidden;min-height:380px}
+  .brandbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .badge::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+  h2{font-size:25px;line-height:1.2;margin-bottom:16px;letter-spacing:-.01em}
+  h2 .hl{color:var(--cyan)}
+  .pide{background:rgba(56,214,238,.07);border:1px solid rgba(56,214,238,.22);border-radius:14px;
+    padding:15px 18px;font-size:16px;line-height:1.55;color:var(--text);margin-bottom:16px}
+  .pide .lab{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:6px}
+  .pide code{font-family:"JetBrains Mono",monospace;background:rgba(0,0,0,.3);padding:1px 6px;border-radius:5px;font-size:14px;color:var(--gold)}
+  .reveal{background:transparent;border:1px dashed var(--line);color:var(--cyan);font-weight:700;
+    border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;width:100%;transition:.15s;font-family:inherit}
+  .reveal:hover{border-color:var(--cyan);background:rgba(56,214,238,.06)}
+  .sol{display:none;animation:fade .3s ease}
+  .sol.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  pre{background:var(--code);border:1px solid var(--line);border-left:3px solid var(--cyan);
+    border-radius:12px;padding:15px 18px;font-family:"JetBrains Mono","Consolas",monospace;
+    font-size:14px;line-height:1.6;color:#d7e3f7;overflow:auto;margin-bottom:12px;white-space:pre}
+  .salida{background:#08160f;border:1px solid #1d4634;border-left:3px solid var(--green);
+    border-radius:10px;padding:11px 16px;font-family:"JetBrains Mono",monospace;font-size:13.5px;
+    color:var(--green);white-space:pre-wrap;line-height:1.5;margin-bottom:12px}
+  .salida .tag{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:5px}
+  .clave{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:12px;
+    padding:12px 16px;font-size:15px;color:var(--text);line-height:1.5}
+  .clave b{color:var(--gold)}
+  .clave code{font-family:"JetBrains Mono",monospace;background:rgba(0,0,0,.3);padding:1px 6px;border-radius:5px;font-size:13.5px}
+  /* nav buttons */
+  .actions{margin-top:22px;display:flex;justify-content:space-between;gap:12px}
+  .btn{background:linear-gradient(135deg,var(--cyan),#2bb5cc);color:#04222b;font-weight:800;
+    border:none;border-radius:12px;padding:12px 24px;font-size:15px;cursor:pointer;transition:.18s;
+    box-shadow:0 8px 24px rgba(56,214,238,.22)}
+  .btn:hover:not(:disabled){transform:translateY(-2px)}
+  .btn:disabled{opacity:.3;cursor:default;box-shadow:none}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+  .btn.ghost:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+  .note{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:10px;line-height:1.5}
+  @media(max-width:560px){.card{padding:24px 20px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span><b>EPN</b> · ICCD100</span><span>·</span><span>Repaso · Ejercicio Central (5 pts)</span></div>
+  <div class="steps" id="steps"></div>
+  <div class="bar"><i id="progFill"></i></div>
+
+  <div class="card">
+    <div id="body"></div>
+    <div class="actions">
+      <button class="btn ghost" id="prevBtn">← Anterior</button>
+      <button class="btn" id="nextBtn">Siguiente →</button>
+    </div>
+    <div class="brandbar"></div>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+  {
+    label:"Inicio", badge:"El ejemplo", title:'Un programa <span class="hl">similar al examen</span>',
+    pide:'El examen lee <code>datos.txt</code> con el formato <code>clave,tipo,valor,cantidad</code>. Aquí usamos <code>productos.txt</code> con <code>codigo,categoria,precio,cantidad</code>: misma estructura, otro contexto.',
+    codeOpen:true,
+    code:
+`# productos.txt
+P1,C1,1.25,10
+P2,C2,0.90,5
+P3,C2,2.50,3
+P4,C1,3.00,4
+P5,C3,2.50,9
+P6,C3,1.50,3
+P7,C1,abc,4     <- línea con error
+P8,C2,1.50,xy   <- línea con error`,
+    clave:'Vamos a resolver los <b>9 puntos</b> que pide el Ejercicio 1, uno por uno. En cada punto, intenta escribir tu solución y luego compárala.'
+  },
+  {
+    badge:"Punto 1", title:'Función <span class="hl">leer_datos()</span> con try-except',
+    pide:'Crear <code>leer_datos(nombre_archivo)</code> que lea el archivo, use <b>try-except</b> para manejar errores de conversión, guarde los registros válidos en una <b>lista de diccionarios</b> y la retorne.',
+    code:
+`def leer_datos(nombre_archivo):
+    lista = []
+    invalidos = 0
+    archivo = open(nombre_archivo, "r")
+    for linea in archivo:
+        partes = linea.strip().split(",")
+        try:
+            precio = float(partes[2])
+            cantidad = int(partes[3])
+            subtotal = calcular_subtotal(precio, cantidad)
+            registro = {
+                "codigo": partes[0],
+                "categoria": partes[1],
+                "precio": precio,
+                "cantidad": cantidad,
+                "subtotal": subtotal
+            }
+            lista.append(registro)
+        except ValueError:
+            invalidos += 1
+    archivo.close()
+    return lista, invalidos`,
+    clave:'El <b>try</b> rodea solo las conversiones (<code>float</code>, <code>int</code>), que son lo que puede fallar. El examen pide retornar la lista; aquí también devolvemos el conteo de inválidos como <b>tupla</b> para resolver el Punto 4.'
+  },
+  {
+    badge:"Punto 2", title:'El diccionario con <span class="hl">5 claves</span>',
+    pide:'Cada diccionario debe tener las claves <code>clave, tipo, valor, cantidad</code> y <code>subtotal</code>. En nuestro ejemplo: <code>codigo, categoria, precio, cantidad, subtotal</code>.',
+    code:
+`registro = {
+    "codigo": partes[0],
+    "categoria": partes[1],
+    "precio": precio,
+    "cantidad": cantidad,
+    "subtotal": subtotal
+}
+lista.append(registro)`,
+    clave:'El <b>subtotal</b> no viene en el archivo: se calcula al crear el registro. Cada línea válida se convierte en un diccionario que se <code>append</code> a la lista.'
+  },
+  {
+    badge:"Punto 3", title:'Función <span class="hl">calcular_subtotal()</span>',
+    pide:'Crear <code>calcular_subtotal(valor, cantidad)</code> que retorne el <b>producto</b> entre ambos datos.',
+    code:
+`def calcular_subtotal(precio, cantidad):
+    return precio * cantidad`,
+    clave:'Una función pequeña y reutilizable. <code>leer_datos</code> la llama en cada registro, así no repetimos la multiplicación.'
+  },
+  {
+    badge:"Punto 4", title:'Conteos y <span class="hl">total general</span>',
+    pide:'Mostrar cuántos registros <b>válidos</b> se procesaron, cuántos <b>inválidos</b> se encontraron y el <b>total general</b> acumulado.',
+    code:
+`datos, invalidos = leer_datos("productos.txt")
+
+print("Validos:", len(datos))
+print("Invalidos:", invalidos)
+
+total = 0
+for r in datos:
+    total += r["subtotal"]
+print("Total general:", total)`,
+    salida:`Validos: 6\nInvalidos: 2\nTotal general: 63.5`,
+    clave:'Los válidos son <code>len(datos)</code>. El total se acumula recorriendo la lista y sumando la clave <code>"subtotal"</code> de cada diccionario.'
+  },
+  {
+    badge:"Punto 5", title:'Función <span class="hl">acumular_por_tipo()</span>',
+    pide:'Crear <code>acumular_por_tipo(lista_datos)</code> que retorne un diccionario con el <b>acumulado por cada tipo</b> (aquí, por categoría).',
+    code:
+`def acumular_por_categoria(lista_datos):
+    acumulado = {}
+    for registro in lista_datos:
+        cat = registro["categoria"]
+        if cat in acumulado:
+            acumulado[cat] += registro["subtotal"]
+        else:
+            acumulado[cat] = registro["subtotal"]
+    return acumulado`,
+    salida:`{'C1': 24.5, 'C2': 12.0, 'C3': 27.0}`,
+    clave:'Patrón <b>acumulador</b>: ¿la categoría ya es una clave? Si sí, le sumas; si no, la creas. Es el corazón de este ejercicio.'
+  },
+  {
+    badge:"Punto 6", title:'El tipo con <span class="hl">mayor acumulado</span>',
+    pide:'Determinar cuál es el <b>tipo con mayor valor acumulado</b>.',
+    code:
+`acumulado = acumular_por_categoria(datos)
+
+mayor_categoria = ""
+mayor_valor = 0
+for categoria in acumulado:
+    if acumulado[categoria] > mayor_valor:
+        mayor_valor = acumulado[categoria]
+        mayor_categoria = categoria
+
+print("Mayor acumulado:", mayor_categoria)`,
+    salida:`Mayor acumulado: C3`,
+    clave:'Recorremos las <b>claves</b> del diccionario guardando la mayor encontrada. <code>for k in diccionario</code> recorre claves; <code>diccionario[k]</code> da el valor.'
+  },
+  {
+    badge:"Punto 7", title:'<span class="hl">filter()</span> + lambda',
+    pide:'Usar <code>filter()</code> y <b>lambda</b> para obtener solo los registros cuyo <b>subtotal sea mayor que 10</b>.',
+    code:
+`filtrados = list(
+    filter(lambda r: r["subtotal"] > 10, datos)
+)
+print("Subtotal > 10:", len(filtrados))`,
+    salida:`Subtotal > 10: 3`,
+    clave:'La <code>lambda</code> es la condición que cada registro debe cumplir. <code>filter</code> deja pasar solo los que dan <code>True</code>; se envuelve en <code>list(...)</code> para verlos.'
+  },
+  {
+    badge:"Punto 8", title:'Función <span class="hl">guardar_reporte()</span>',
+    pide:'Crear <code>guardar_reporte(nombre_archivo, datos_filtrados)</code> que escriba <code>reporte.txt</code> con el detalle de los registros filtrados.',
+    code:
+`def guardar_reporte(nombre_archivo, datos_filtrados):
+    archivo = open(nombre_archivo, "w")
+    for registro in datos_filtrados:
+        linea = (registro["codigo"] + "," +
+                 registro["categoria"] + "," +
+                 str(registro["subtotal"]))
+        archivo.write(linea + "\\n")
+    archivo.close()
+
+guardar_reporte("reporte.txt", filtrados)`,
+    salida:`# contenido de reporte.txt\nP1,C1,12.5\nP4,C1,12.0\nP5,C3,22.5`,
+    clave:'Modo <code>"w"</code> para escribir. Convierte el número con <code>str(...)</code> antes de concatenar, y agrega <code>"\\n"</code> para el salto de línea.'
+  },
+  {
+    badge:"Punto 9", title:'Clasificar <span class="hl">bajo / medio / alto</span>',
+    pide:'Clasificar cada registro como <b>bajo, medio o alto</b> según su subtotal y mostrar cuántos pertenecen a cada categoría.',
+    code:
+`bajo = 0
+medio = 0
+alto = 0
+for r in datos:
+    if r["subtotal"] < 5:
+        bajo += 1
+    elif r["subtotal"] < 15:
+        medio += 1
+    else:
+        alto += 1
+print("Bajo:", bajo, "| Medio:", medio, "| Alto:", alto)`,
+    salida:`Bajo: 2 | Medio: 3 | Alto: 1`,
+    clave:'<b>if / elif / else</b> en cascada: cada registro cae en <b>una sola</b> categoría. Umbral elegido: bajo &lt; 5, medio 5–15, alto ≥ 15.'
+  },
+  {
+    badge:"Listo", title:'Salida <span class="hl">completa</span> del programa',
+    pide:'Juntando los 9 puntos, este es el resultado completo. El programa está en <code>repaso_integrador.py</code> para correrlo en VS Code junto a <code>productos.txt</code>.',
+    salida:`Registros validos: 6\nRegistros invalidos: 2\nTotal general: 63.5\nAcumulado por categoria: {'C1': 24.5, 'C2': 12.0, 'C3': 27.0}\nCategoria con mayor acumulado: C3\nRegistros con subtotal > 10: 3\nReporte guardado en reporte.txt\nBajo: 2 | Medio: 3 | Alto: 1`,
+    salidaOpen:true,
+    clave:'Si puedes reconstruir estos 9 puntos sin mirar, tienes el Ejercicio 1 resuelto. <b>Cambia los datos del .txt y predice la salida</b> antes de ejecutar.'
+  }
+];
+
+const visited=new Set([0]);
+let idx=0;
+const el=id=>document.getElementById(id);
+
+function buildSteps(){
+  const c=el("steps"); c.innerHTML="";
+  STEPS.forEach((s,i)=>{
+    const p=document.createElement("button");
+    p.className="pill";
+    p.textContent = i===0?"▶" : i===STEPS.length-1?"✓" : i;
+    p.onclick=()=>go(i);
+    c.appendChild(p);
+  });
+}
+function refreshPills(){
+  [...el("steps").children].forEach((p,i)=>{
+    p.classList.toggle("active",i===idx);
+    p.classList.toggle("done",visited.has(i)&&i!==0&&i!==STEPS.length-1);
+  });
+}
+
+function render(){
+  const S=STEPS[idx];
+  const body=el("body");
+  let html="";
+  html+='<div class="badge">'+S.badge+'</div>';
+  html+='<h2>'+S.title+'</h2>';
+  if(S.pide){ html+='<div class="pide"><span class="lab">Lo que pide</span>'+S.pide+'</div>'; }
+
+  const hasSol = S.code || S.salida;
+  const openByDefault = S.codeOpen || S.salidaOpen;
+  if(hasSol){
+    if(!openByDefault){
+      html+='<button class="reveal" id="revealBtn">Intenta tú primero · luego pulsa para ver la solución</button>';
+    }
+    html+='<div class="sol'+(openByDefault?' show':'')+'" id="sol">';
+    if(S.code){ html+='<pre id="codeSlot"></pre>'; }
+    if(S.salida){ html+='<div class="salida"><span class="tag">Salida</span><span id="salSlot"></span></div>'; }
+    if(S.clave){ html+='<div class="clave">'+S.clave+'</div>'; }
+    html+='</div>';
+    if(!openByDefault && S.clave){ /* clave is inside sol, hidden until reveal */ }
+  } else if(S.clave){
+    html+='<div class="clave">'+S.clave+'</div>';
+  }
+  body.innerHTML=html;
+
+  // fill code/salida via textContent (seguro con < > y \n)
+  if(S.code){ el("codeSlot").textContent=S.code; }
+  if(S.salida){ el("salSlot").textContent=S.salida; }
+
+  const rb=el("revealBtn");
+  if(rb){ rb.onclick=()=>{ el("sol").classList.add("show"); rb.style.display="none"; }; }
+
+  el("prevBtn").disabled = idx===0;
+  el("nextBtn").disabled = idx===STEPS.length-1;
+  el("progFill").style.width=((idx)/(STEPS.length-1)*100)+"%";
+  refreshPills();
+}
+
+function go(n){
+  idx=Math.max(0,Math.min(STEPS.length-1,n));
+  visited.add(idx);
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+el("prevBtn").onclick=()=>go(idx-1);
+el("nextBtn").onclick=()=>go(idx+1);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(idx+1);
+  if(e.key==="ArrowLeft")go(idx-1);
+});
+
+buildSteps();
+render();
+</script>
+</body>
+</html>
